@@ -366,28 +366,24 @@ function App() {
                               <span className="font-semibold">{formatCurrency(item.item_total)}</span>
                             </div>
 
-                            {/* Protein options for food items */}
+                            {/* Options for food items */}
                             {products.find(p => p.id === item.product_id)?.meat_options?.length > 0 && (
                               <div className="space-y-3">
                                 {/* Meat Selection */}
                                 <div className="space-y-2">
                                   <Label className="text-xs text-gray-600">Carne:</Label>
-                                  <Select 
+                                  <select 
                                     value={item.selected_meat || ''} 
-                                    onValueChange={(value) => updateOrderItem(index, { selected_meat: value })}
+                                    onChange={(e) => updateOrderItem(index, { selected_meat: e.target.value })}
+                                    className="w-full h-8 px-3 py-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
                                   >
-                                    <SelectTrigger className="h-8">
-                                      <SelectValue placeholder="Seleccionar carne" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="">Sin carne</SelectItem>
-                                      {products.find(p => p.id === item.product_id)?.meat_options?.map((meat) => (
-                                        <SelectItem key={meat} value={meat}>
-                                          {meat.charAt(0).toUpperCase() + meat.slice(1)}
-                                        </SelectItem>
-                                      ))}
-                                    </SelectContent>
-                                  </Select>
+                                    <option value="">Sin carne</option>
+                                    {products.find(p => p.id === item.product_id)?.meat_options?.map((meat) => (
+                                      <option key={meat} value={meat}>
+                                        {meat.charAt(0).toUpperCase() + meat.slice(1)}
+                                      </option>
+                                    ))}
+                                  </select>
                                 </div>
 
                                 {/* Sausage Selection */}
@@ -399,11 +395,12 @@ function App() {
                                         <input
                                           type="checkbox"
                                           id={`sausage-${index}-${sausage}`}
-                                          checked={item.selected_sausages.includes(sausage)}
+                                          checked={item.selected_sausages?.includes(sausage) || false}
                                           onChange={(e) => {
+                                            const currentSausages = item.selected_sausages || [];
                                             const updatedSausages = e.target.checked
-                                              ? [...item.selected_sausages, sausage]
-                                              : item.selected_sausages.filter(s => s !== sausage);
+                                              ? [...currentSausages, sausage]
+                                              : currentSausages.filter(s => s !== sausage);
                                             updateOrderItem(index, { 
                                               selected_sausages: updatedSausages,
                                               is_mixed_sausages: updatedSausages.length > 1
@@ -419,9 +416,9 @@ function App() {
                                   </div>
                                   
                                   {/* Mixed sausages indicator */}
-                                  {item.selected_sausages.length > 1 && (
+                                  {(item.selected_sausages?.length || 0) > 1 && (
                                     <div className="bg-yellow-50 p-2 rounded text-xs">
-                                      <span className="text-yellow-700">Mixto embutidos: +Q5.00</span>
+                                      <span className="text-yellow-700">🌟 Mixto embutidos: +Q5.00</span>
                                     </div>
                                   )}
                                 </div>
@@ -451,7 +448,7 @@ function App() {
                                 {item.extra_meat > 0 && (
                                   <div className="bg-blue-50 p-2 rounded text-xs">
                                     <span className="text-blue-700">
-                                      {item.extra_meat} porción{item.extra_meat > 1 ? 'es' : ''} extra: +Q{item.extra_meat * 10}.00
+                                      🥩 {item.extra_meat} porción{item.extra_meat > 1 ? 'es' : ''} extra: +Q{item.extra_meat * 10}.00
                                     </span>
                                   </div>
                                 )}
