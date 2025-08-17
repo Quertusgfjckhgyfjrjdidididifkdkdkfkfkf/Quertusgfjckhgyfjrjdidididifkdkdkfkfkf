@@ -84,8 +84,9 @@ function App() {
   const addToOrder = (product) => {
     const existingItem = currentOrder.find(item => 
       item.product_id === product.id && 
-      JSON.stringify(item.proteins) === JSON.stringify([]) &&
-      item.is_mixed === false &&
+      item.selected_meat === "" &&
+      JSON.stringify(item.selected_sausages) === JSON.stringify([]) &&
+      item.is_mixed_sausages === false &&
       item.extra_meat === 0
     );
 
@@ -101,8 +102,9 @@ function App() {
         product_name: product.name,
         quantity: 1,
         base_price: product.base_price,
-        proteins: [],
-        is_mixed: false,
+        selected_meat: "",
+        selected_sausages: [],
+        is_mixed_sausages: false,
         extra_meat: 0,
         item_total: product.base_price
       };
