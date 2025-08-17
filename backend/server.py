@@ -71,7 +71,8 @@ class DailySummary(BaseModel):
 class ProductUpdate(BaseModel):
     name: Optional[str] = None
     base_price: Optional[float] = None
-    protein_options: Optional[List[str]] = None
+    meat_options: Optional[List[str]] = None
+    sausage_options: Optional[List[str]] = None
     description: Optional[str] = None
 
 # Initialize default products
