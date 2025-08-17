@@ -430,22 +430,22 @@ function App() {
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      onClick={() => updateOrderItem(index, { extra_meat: Math.max(0, item.extra_meat - 1) })}
+                                      onClick={() => updateOrderItem(index, { extra_meat: Math.max(0, (item.extra_meat || 0) - 1) })}
                                     >
                                       <Minus className="h-3 w-3" />
                                     </Button>
-                                    <span className="w-6 text-center text-xs">{item.extra_meat}</span>
+                                    <span className="w-6 text-center text-xs">{item.extra_meat || 0}</span>
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      onClick={() => updateOrderItem(index, { extra_meat: item.extra_meat + 1 })}
+                                      onClick={() => updateOrderItem(index, { extra_meat: (item.extra_meat || 0) + 1 })}
                                     >
                                       <Plus className="h-3 w-3" />
                                     </Button>
                                   </div>
                                 </div>
                                 
-                                {item.extra_meat > 0 && (
+                                {(item.extra_meat || 0) > 0 && (
                                   <div className="bg-blue-50 p-2 rounded text-xs">
                                     <span className="text-blue-700">
                                       🥩 {item.extra_meat} porción{item.extra_meat > 1 ? 'es' : ''} extra: +Q{item.extra_meat * 10}.00
