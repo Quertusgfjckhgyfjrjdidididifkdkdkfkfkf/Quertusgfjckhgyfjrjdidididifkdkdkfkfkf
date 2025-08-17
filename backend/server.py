@@ -146,12 +146,12 @@ def initialize_products():
 
 initialize_products()
 
-def calculate_item_price(base_price: float, proteins: List[str], is_mixed: bool, extra_meat: int) -> float:
-    """Calculate item price based on proteins and extras"""
+def calculate_item_price(base_price: float, selected_sausages: List[str], is_mixed_sausages: bool, extra_meat: int) -> float:
+    """Calculate item price based on sausages and extras"""
     price = base_price
     
-    if is_mixed:
-        # Mixed embutidos (sausage types) add 5Q
+    if is_mixed_sausages and len(selected_sausages) > 1:
+        # Mixed sausages (multiple embutidos) add 5Q
         price += 5.0
     
     # Extra meat portions add 10Q each
