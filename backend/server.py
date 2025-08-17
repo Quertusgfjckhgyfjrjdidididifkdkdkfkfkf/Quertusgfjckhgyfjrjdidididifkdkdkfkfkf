@@ -210,8 +210,8 @@ async def create_order(order_data: dict):
         for item in order_data["items"]:
             item["item_total"] = calculate_item_price(
                 item["base_price"],
-                item.get("proteins", []),
-                item.get("is_mixed", False),
+                item.get("selected_sausages", []),
+                item.get("is_mixed_sausages", False),
                 item.get("extra_meat", 0)
             ) * item["quantity"]
         
