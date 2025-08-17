@@ -77,72 +77,74 @@ class ProductUpdate(BaseModel):
 
 # Initialize default products
 def initialize_products():
-    if products_collection.count_documents({}) == 0:
-        default_products = [
-            # Food items
-            {
-                "id": str(uuid.uuid4()),
-                "name": "Submarino",
-                "category": "food",
-                "base_price": 15.0,
-                "meat_options": ["res", "adobado"],
-                "sausage_options": ["salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
-                "description": "Submarino con tu proteína favorita"
-            },
-            {
-                "id": str(uuid.uuid4()),
-                "name": "Churrasco",
-                "category": "food",
-                "base_price": 15.0,
-                "meat_options": ["res", "adobado"],
-                "sausage_options": ["salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
-                "description": "Churrasco con tu proteína favorita"
-            },
-            {
-                "id": str(uuid.uuid4()),
-                "name": "Hamburguesa",
-                "category": "food",
-                "base_price": 15.0,
-                "meat_options": ["res", "adobado"],
-                "sausage_options": ["salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
-                "description": "Hamburguesa con tu proteína favorita"
-            },
-            # Drinks
-            {
-                "id": str(uuid.uuid4()),
-                "name": "Jamaica",
-                "category": "drinks",
-                "base_price": 6.0,
-                "protein_options": [],
-                "description": "Refrescante agua de jamaica"
-            },
-            {
-                "id": str(uuid.uuid4()),
-                "name": "Cremita",
-                "category": "drinks",
-                "base_price": 6.0,
-                "protein_options": [],
-                "description": "Deliciosa cremita"
-            },
-            {
-                "id": str(uuid.uuid4()),
-                "name": "Horchata",
-                "category": "drinks",
-                "base_price": 6.0,
-                "protein_options": [],
-                "description": "Tradicional horchata"
-            },
-            # Snacks
-            {
-                "id": str(uuid.uuid4()),
-                "name": "Nachos Preparados",
-                "category": "snacks",
-                "base_price": 10.0,
-                "protein_options": [],
-                "description": "Nachos con todos los ingredientes"
-            }
-        ]
-        products_collection.insert_many(default_products)
+    # Clear existing products to force re-initialization with new structure
+    products_collection.delete_many({})
+    
+    default_products = [
+        # Food items
+        {
+            "id": str(uuid.uuid4()),
+            "name": "Submarino",
+            "category": "food",
+            "base_price": 15.0,
+            "meat_options": ["res", "adobado"],
+            "sausage_options": ["salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
+            "description": "Submarino con tu proteína favorita"
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "name": "Churrasco",
+            "category": "food",
+            "base_price": 15.0,
+            "meat_options": ["res", "adobado"],
+            "sausage_options": ["salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
+            "description": "Churrasco con tu proteína favorita"
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "name": "Hamburguesa",
+            "category": "food",
+            "base_price": 15.0,
+            "meat_options": ["res", "adobado"],
+            "sausage_options": ["salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
+            "description": "Hamburguesa con tu proteína favorita"
+        },
+        # Drinks
+        {
+            "id": str(uuid.uuid4()),
+            "name": "Jamaica",
+            "category": "drinks",
+            "base_price": 6.0,
+            "protein_options": [],
+            "description": "Refrescante agua de jamaica"
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "name": "Cremita",
+            "category": "drinks",
+            "base_price": 6.0,
+            "protein_options": [],
+            "description": "Deliciosa cremita"
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "name": "Horchata",
+            "category": "drinks",
+            "base_price": 6.0,
+            "protein_options": [],
+            "description": "Tradicional horchata"
+        },
+        # Snacks
+        {
+            "id": str(uuid.uuid4()),
+            "name": "Nachos Preparados",
+            "category": "snacks",
+            "base_price": 10.0,
+            "protein_options": [],
+            "description": "Nachos con todos los ingredientes"
+        }
+    ]
+    products_collection.insert_many(default_products)
 
 initialize_products()
 
