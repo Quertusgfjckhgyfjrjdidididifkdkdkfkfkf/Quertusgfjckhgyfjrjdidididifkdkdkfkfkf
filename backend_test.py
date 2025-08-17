@@ -113,8 +113,9 @@ class TatysAntojitosTester:
                     "product_name": food_item['name'],
                     "quantity": 2,
                     "base_price": food_item['base_price'],
-                    "proteins": ["res"],
-                    "is_mixed": False,
+                    "selected_meat": "res",
+                    "selected_sausages": [],
+                    "is_mixed_sausages": False,
                     "extra_meat": 0
                 },
                 {
@@ -122,8 +123,9 @@ class TatysAntojitosTester:
                     "product_name": drink_item['name'],
                     "quantity": 1,
                     "base_price": drink_item['base_price'],
-                    "proteins": [],
-                    "is_mixed": False,
+                    "selected_meat": "",
+                    "selected_sausages": [],
+                    "is_mixed_sausages": False,
                     "extra_meat": 0
                 }
             ],
