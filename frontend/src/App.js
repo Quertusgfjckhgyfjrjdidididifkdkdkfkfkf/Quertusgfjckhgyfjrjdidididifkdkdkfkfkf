@@ -367,37 +367,63 @@ function App() {
                             </div>
 
                             {/* Protein options for food items */}
-                            {products.find(p => p.id === item.product_id)?.protein_options?.length > 0 && (
-                              <div className="space-y-2">
-                                <Label className="text-xs text-gray-600">Proteína:</Label>
-                                <Select 
-                                  value={item.proteins[0] || ''} 
-                                  onValueChange={(value) => updateOrderItem(index, { proteins: [value] })}
-                                >
-                                  <SelectTrigger className="h-8">
-                                    <SelectValue placeholder="Seleccionar proteína" />
-                                  </SelectTrigger>
-                                  <SelectContent>
-                                    {products.find(p => p.id === item.product_id)?.protein_options?.map((protein) => (
-                                      <SelectItem key={protein} value={protein}>
-                                        {protein.charAt(0).toUpperCase() + protein.slice(1)}
-                                      </SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
+                            {products.find(p => p.id === item.product_id)?.meat_options?.length > 0 && (
+                              <div className="space-y-3">
+                                {/* Meat Selection */}
+                                <div className="space-y-2">
+                                  <Label className="text-xs text-gray-600">Carne:</Label>
+                                  <Select 
+                                    value={item.selected_meat || ''} 
+                                    onValueChange={(value) => updateOrderItem(index, { selected_meat: value })}
+                                  >
+                                    <SelectTrigger className="h-8">
+                                      <SelectValue placeholder="Seleccionar carne" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="">Sin carne</SelectItem>
+                                      {products.find(p => p.id === item.product_id)?.meat_options?.map((meat) => (
+                                        <SelectItem key={meat} value={meat}>
+                                          {meat.charAt(0).toUpperCase() + meat.slice(1)}
+                                        </SelectItem>
+                                      ))}
+                                    </SelectContent>
+                                  </Select>
+                                </div>
 
-                                {/* Mixed option */}
-                                <div className="flex items-center space-x-2">
-                                  <input
-                                    type="checkbox"
-                                    id={`mixed-${index}`}
-                                    checked={item.is_mixed}
-                                    onChange={(e) => updateOrderItem(index, { is_mixed: e.target.checked })}
-                                    className="rounded"
-                                  />
-                                  <Label htmlFor={`mixed-${index}`} className="text-xs">
-                                    Mixto (+Q5.00)
-                                  </Label>
+                                {/* Sausage Selection */}
+                                <div className="space-y-2">
+                                  <Label className="text-xs text-gray-600">Embutidos:</Label>
+                                  <div className="grid grid-cols-2 gap-1">
+                                    {products.find(p => p.id === item.product_id)?.sausage_options?.map((sausage) => (
+                                      <div key={sausage} className="flex items-center space-x-1">
+                                        <input
+                                          type="checkbox"
+                                          id={`sausage-${index}-${sausage}`}
+                                          checked={item.selected_sausages.includes(sausage)}
+                                          onChange={(e) => {
+                                            const updatedSausages = e.target.checked
+                                              ? [...item.selected_sausages, sausage]
+                                              : item.selected_sausages.filter(s => s !== sausage);
+                                            updateOrderItem(index, { 
+                                              selected_sausages: updatedSausages,
+                                              is_mixed_sausages: updatedSausages.length > 1
+                                            });
+                                          }}
+                                          className="rounded text-xs"
+                                        />
+                                        <Label htmlFor={`sausage-${index}-${sausage}`} className="text-xs">
+                                          {sausage.charAt(0).toUpperCase() + sausage.slice(1)}
+                                        </Label>
+                                      </div>
+                                    ))}
+                                  </div>
+                                  
+                                  {/* Mixed sausages indicator */}
+                                  {item.selected_sausages.length > 1 && (
+                                    <div className="bg-yellow-50 p-2 rounded text-xs">
+                                      <span className="text-yellow-700">Mixto embutidos: +Q5.00</span>
+                                    </div>
+                                  )}
                                 </div>
 
                                 {/* Extra meat */}
@@ -421,6 +447,14 @@ function App() {
                                     </Button>
                                   </div>
                                 </div>
+                                
+                                {item.extra_meat > 0 && (
+                                  <div className="bg-blue-50 p-2 rounded text-xs">
+                                    <span className="text-blue-700">
+                                      {item.extra_meat} porción{item.extra_meat > 1 ? 'es' : ''} extra: +Q{item.extra_meat * 10}.00
+                                    </span>
+                                  </div>
+                                )}
                               </div>
                             )}
                           </div>
