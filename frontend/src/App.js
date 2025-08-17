@@ -120,7 +120,10 @@ function App() {
     const item = updatedOrder[index];
     let price = item.base_price;
     
-    if (item.is_mixed) price += 5;
+    // Check if mixed sausages (multiple sausages selected)
+    if (item.is_mixed_sausages && item.selected_sausages.length > 1) {
+      price += 5;
+    }
     price += item.extra_meat * 10;
     
     updatedOrder[index].item_total = price * item.quantity;
