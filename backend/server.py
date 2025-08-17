@@ -82,7 +82,8 @@ def initialize_products():
                 "name": "Submarino",
                 "category": "food",
                 "base_price": 15.0,
-                "protein_options": ["res", "adobado", "salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
+                "meat_options": ["res", "adobado"],
+                "sausage_options": ["salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
                 "description": "Submarino con tu proteína favorita"
             },
             {
@@ -90,7 +91,8 @@ def initialize_products():
                 "name": "Churrasco",
                 "category": "food",
                 "base_price": 15.0,
-                "protein_options": ["res", "adobado", "salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
+                "meat_options": ["res", "adobado"],
+                "sausage_options": ["salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
                 "description": "Churrasco con tu proteína favorita"
             },
             {
@@ -98,7 +100,8 @@ def initialize_products():
                 "name": "Hamburguesa",
                 "category": "food",
                 "base_price": 15.0,
-                "protein_options": ["res", "adobado", "salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
+                "meat_options": ["res", "adobado"],
+                "sausage_options": ["salchicha", "chorizo", "longaniza", "pepperoni", "salami"],
                 "description": "Hamburguesa con tu proteína favorita"
             },
             # Drinks
