@@ -162,8 +162,9 @@ class TatysAntojitosTester:
                     "product_name": food_item['name'],
                     "quantity": 1,
                     "base_price": food_item['base_price'],
-                    "proteins": ["chorizo", "salchicha"],
-                    "is_mixed": True,  # +5Q
+                    "selected_meat": "res",
+                    "selected_sausages": ["chorizo", "salchicha"],
+                    "is_mixed_sausages": True,  # +5Q
                     "extra_meat": 2    # +20Q (2 portions * 10Q each)
                 }
             ],
