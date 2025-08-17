@@ -45,8 +45,9 @@ class OrderItem(BaseModel):
     product_name: str
     quantity: int
     base_price: float
-    proteins: List[str] = []
-    is_mixed: bool = False
+    selected_meat: str = ""
+    selected_sausages: List[str] = []
+    is_mixed_sausages: bool = False
     extra_meat: int = 0  # number of extra meat portions
     item_total: float
 
