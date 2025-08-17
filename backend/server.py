@@ -36,7 +36,8 @@ class Product(BaseModel):
     name: str
     category: str  # 'food', 'drinks', 'snacks'
     base_price: float
-    protein_options: List[str] = []
+    meat_options: List[str] = []
+    sausage_options: List[str] = []
     description: str = ""
 
 class OrderItem(BaseModel):
