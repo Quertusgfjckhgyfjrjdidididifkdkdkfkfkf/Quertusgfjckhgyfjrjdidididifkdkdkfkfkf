@@ -256,6 +256,112 @@ class TatysAntojitosTester:
         
         return all_success
 
+    def test_meat_sausage_separation(self):
+        """Test that food products have separate meat and sausage options"""
+        if not self.products:
+            return self.log_test("Meat/Sausage Separation", False, "No products available")
+        
+        food_products = [p for p in self.products if p['category'] == 'food']
+        if not food_products:
+            return self.log_test("Meat/Sausage Separation", False, "No food products found")
+        
+        all_success = True
+        for product in food_products:
+            # Check if product has meat_options and sausage_options
+            has_meat_options = 'meat_options' in product and isinstance(product['meat_options'], list)
+            has_sausage_options = 'sausage_options' in product and isinstance(product['sausage_options'], list)
+            
+            # Expected meat options
+            expected_meats = {"res", "adobado"}
+            actual_meats = set(product.get('meat_options', []))
+            
+            # Expected sausage options
+            expected_sausages = {"salchicha", "chorizo", "longaniza", "pepperoni", "salami"}
+            actual_sausages = set(product.get('sausage_options', []))
+            
+            meat_correct = expected_meats == actual_meats
+            sausage_correct = expected_sausages == actual_sausages
+            
+            success = has_meat_options and has_sausage_options and meat_correct and sausage_correct
+            details = f"{product['name']}: Meats={actual_meats}, Sausages={actual_sausages}"
+            
+            test_success = self.log_test(f"Product Options - {product['name']}", success, details)
+            all_success = all_success and test_success
+        
+        return all_success
+
+    def test_specific_pricing_scenarios(self):
+        """Test specific pricing scenarios from the review request"""
+        if not self.products:
+            return self.log_test("Specific Pricing Scenarios", False, "No products available")
+        
+        food_item = next((p for p in self.products if p['category'] == 'food'), None)
+        if not food_item:
+            return self.log_test("Specific Pricing Scenarios", False, "No food items available")
+        
+        test_scenarios = [
+            {
+                "name": "Submarino + Res + Chorizo + Salchicha (should be Q20.00)",
+                "data": {
+                    "selected_meat": "res",
+                    "selected_sausages": ["chorizo", "salchicha"],
+                    "is_mixed_sausages": True,
+                    "extra_meat": 0
+                },
+                "expected_total": 20.0
+            },
+            {
+                "name": "Churrasco + Adobado + 2 extra portions (should be Q35.00)",
+                "data": {
+                    "selected_meat": "adobado",
+                    "selected_sausages": [],
+                    "is_mixed_sausages": False,
+                    "extra_meat": 2
+                },
+                "expected_total": 35.0
+            },
+            {
+                "name": "Hamburguesa + only Pepperoni (should be Q15.00)",
+                "data": {
+                    "selected_meat": "",
+                    "selected_sausages": ["pepperoni"],
+                    "is_mixed_sausages": False,
+                    "extra_meat": 0
+                },
+                "expected_total": 15.0
+            }
+        ]
+        
+        all_success = True
+        for scenario in test_scenarios:
+            order_data = {
+                "items": [
+                    {
+                        "product_id": food_item['id'],
+                        "product_name": food_item['name'],
+                        "quantity": 1,
+                        "base_price": food_item['base_price'],
+                        **scenario["data"]
+                    }
+                ],
+                "payment_method": "cash"
+            }
+            
+            status_code, response = self.make_request('POST', 'api/orders', order_data)
+            success = status_code == 200 and 'order_id' in response
+            
+            if success:
+                actual_total = response.get('total', 0)
+                success = abs(scenario["expected_total"] - actual_total) < 0.01
+                details = f"Expected: Q{scenario['expected_total']}, Actual: Q{actual_total}"
+            else:
+                details = f"Status: {status_code}, Response: {response}"
+            
+            test_success = self.log_test(scenario["name"], success, details)
+            all_success = all_success and test_success
+        
+        return all_success
+
     def run_all_tests(self):
         """Run all backend tests"""
         print("🚀 Starting Taty's Antojitos Backend API Tests")
