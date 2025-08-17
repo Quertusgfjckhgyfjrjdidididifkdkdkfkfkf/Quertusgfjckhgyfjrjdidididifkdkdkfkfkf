@@ -383,6 +383,8 @@ class TatysAntojitosTester:
         
         # Business logic tests
         self.test_pricing_logic()
+        self.test_meat_sausage_separation()
+        self.test_specific_pricing_scenarios()
         
         # Summary
         print("\n" + "=" * 60)
